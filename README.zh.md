@@ -1,5 +1,5 @@
 [English](README.md) | [中文](README.zh.md)
-<!-- Synced with README.md as of 2026-10-02 -->
+<!-- Synced with README.md as of 2026-11-27 -->
 
 # MultiTrace
 
@@ -7,7 +7,7 @@
 
 MultiTrace 是为 **2026 Deloitte Digital Camp** 制作的 AI 辅助调查交互原型。它用示范案例、证据图谱和调查工作台，把七个 Agent 的协作方案变成可以操作和讲解的流程。
 
-[打开在线演示](https://yil337.github.io/multitrace-demo/) · [开发者主页](https://github.com/yil337)
+[打开在线演示](https://yil337.github.io/multitrace-demo/) · [第一版（中文）](https://yil337.github.io/multitrace-demo/v1/) · [开发者主页](https://github.com/yil337)
 
 **演示范围：** 当前仓库是使用示例数据和脚本化 Agent 活动的前端模拟，不运行真实大模型 Agent，也不连接企业业务系统。页面里的耗时、置信度和案件结果用于说明方案，不代表生产环境实测成绩。
 
@@ -26,10 +26,12 @@ MultiTrace 是为 **2026 Deloitte Digital Camp** 制作的 AI 辅助调查交互
 | --- | --- |
 | 案例视图切换与调查工作台 | Agent 调度与持久化后端状态 |
 | 脚本化进度、日志与审核交互 | 实时大模型推理与企业数据连接器 |
-| vis-network 交互证据图谱 | 生产环境证据摄取与完整性验证 |
-| 示例报告与架构说明面板 | 部署、合规与性能保证 |
+| 可交互的证据关系图与实体档案 | 生产环境证据摄取与完整性验证 |
+| 带来源和标签的发现；会让流程停住的签字关卡 | 部署、合规与性能保证 |
 
-前端使用 **HTML、CSS 和 JavaScript**，图谱由 **vis-network** 渲染。交互逻辑与示例案件在 `index.html` 中，`pdf.html` 提供配套文档视图。
+现在的界面是一张调查用的关系图：左侧十二步，中间证据图谱，右侧是选中对象的档案；有三处流程会停住，等人签字才继续。界面是英文的，只用 **HTML、CSS 和 JavaScript**，图谱是 SVG，没有外部依赖：案件在 `data.js`，界面在 `app.js` 和 `style.css`。
+
+第一版保留在 [`/v1/`](https://yil337.github.io/multitrace-demo/v1/)：中文界面，图谱由 **vis-network** 渲染，包含架构与文档说明面板和配套文档视图（`v1/pdf.html`）。
 
 ## 本地运行
 
@@ -41,6 +43,4 @@ cd multitrace-demo
 python3 -m http.server 8000
 ```
 
-打开 **http://localhost:8000**，进入调查工作台或示范案例。图谱库通过 CDN 加载，需要联网；运行模拟不需要 API Key。
-
-演示界面以中文为主，英文 README 为查看项目设计和实现的读者提供概览。
+打开 **http://localhost:8000**。先授权立案，然后用方向键或 Next step 按钮逐步推进；点任何实体或专家可以看它在档的内容。`?step=8` 可以直接打开某一步。运行模拟不需要 API Key。`/v1/` 的第一版通过 CDN 加载图谱库，需要联网。
